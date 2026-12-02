@@ -35,6 +35,38 @@ namespace CityBreaks.Web.Migrations
                     b.HasIndex("CountryId");
 
                     b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CountryId = 1,
+                            Name = "Florianópolis"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CountryId = 1,
+                            Name = "São Paulo"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CountryId = 2,
+                            Name = "Lisboa"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CountryId = 2,
+                            Name = "Porto"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CountryId = 3,
+                            Name = "Buenos Aires"
+                        });
                 });
 
             modelBuilder.Entity("CityBreaks.Web.Models.Country", b =>
@@ -57,6 +89,26 @@ namespace CityBreaks.Web.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Countries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CountryCode = "BR",
+                            CountryName = "Brasil"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CountryCode = "PT",
+                            CountryName = "Portugal"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CountryCode = "AR",
+                            CountryName = "Argentina"
+                        });
                 });
 
             modelBuilder.Entity("CityBreaks.Web.Models.Property", b =>
@@ -83,6 +135,50 @@ namespace CityBreaks.Web.Migrations
                     b.HasIndex("CityId");
 
                     b.ToTable("Properties");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CityId = 1,
+                            Name = "Hotel Beira Mar",
+                            PricePerNight = 250m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CityId = 1,
+                            Name = "Pousada da Ilha",
+                            PricePerNight = 180m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CityId = 2,
+                            Name = "Hotel Paulista",
+                            PricePerNight = 350m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CityId = 3,
+                            Name = "Hotel Lisboa",
+                            PricePerNight = 450m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CityId = 4,
+                            Name = "Pousada do Porto",
+                            PricePerNight = 300m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CityId = 5,
+                            Name = "Hotel Central",
+                            PricePerNight = 220m
+                        });
                 });
 
             modelBuilder.Entity("CityBreaks.Web.Models.City", b =>
