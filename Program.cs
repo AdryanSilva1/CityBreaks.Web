@@ -1,5 +1,6 @@
 using CityBreaks.Web.Data;
 using Microsoft.EntityFrameworkCore;
+using CityBreaks.Web.Services;
 
 namespace CityBreaks.Web
 {
@@ -14,6 +15,7 @@ namespace CityBreaks.Web
 
             builder.Services.AddDbContext<CityBreaksContext>(options =>
             options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddScoped<ICityService, CityService>();
 
             var app = builder.Build();
 
