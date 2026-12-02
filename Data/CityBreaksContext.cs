@@ -1,14 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Diagnostics.Metrics;
+using CityBreaks.Web.Models;
 
-namespace CityBreaks.Web.Data
+namespace CityBreaks.Web.Data;
+
+public class CityBreaksContext : DbContext
 {
-    public class CityBreaksContext : DbContext
+    public CityBreaksContext(DbContextOptions<CityBreaksContext> options) : base(options)
     {
-        public CityBreaksContext(DbContextOptions<CityBreaksContext> options) : base(options) 
-        {
-        }
-        public DbSet<Country> Countries { get; set; }
-
     }
+
+    public DbSet<Country> Countries { get; set; }
 }
