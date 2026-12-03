@@ -28,6 +28,11 @@
             <li>
                 @property.Name -
                 Diária: @property.PricePerNight.ToString("F2")
+
+                <a asp-page="/EditProperty"
+                   asp-route-id="@property.Id">
+                    Editar
+                </a>
             </li>
         }
     </ul>
