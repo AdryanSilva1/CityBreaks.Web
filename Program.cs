@@ -16,6 +16,7 @@ namespace CityBreaks.Web
             builder.Services.AddDbContext<CityBreaksContext>(options =>
             options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<ICityService, CityService>();
+            builder.Services.AddScoped<PropertyService>();
 
             var app = builder.Build();
 

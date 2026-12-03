@@ -33,6 +33,19 @@
                    asp-route-id="@property.Id">
                     Editar
                 </a>
+
+                <form method="post"
+                      asp-page-handler="Delete"
+                      asp-route-id="@property.Id"
+                      style="display: inline;">
+
+                    <button type="submit"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('Deseja excluir esta propriedade?');">
+                        Excluir
+                    </button>
+
+                </form>
             </li>
         }
     </ul>

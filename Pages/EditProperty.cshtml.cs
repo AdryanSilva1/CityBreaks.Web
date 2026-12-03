@@ -20,7 +20,7 @@ public class EditPropertyModel : PageModel
     {
         var property = await _context.Properties.FindAsync(id);
 
-        if (property == null)
+        if (property == null || property.DeletedAt != null)
         {
             return NotFound();
         }
