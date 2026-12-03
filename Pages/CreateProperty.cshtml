@@ -1,0 +1,44 @@
+﻿@page
+@model CreatePropertyModel
+
+<h1>Cadastrar propriedade</h1>
+
+<form method="post">
+
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label>Nome da propriedade:</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Preço por diária:</label>
+        <input asp-for="PricePerNight" class="form-control" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Cidade:</label>
+
+        <select asp-for="CityId"
+                asp-items="Model.Cities"
+                class="form-control">
+
+            <option value="">Selecione uma cidade</option>
+
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar
+    </button>
+
+    <a asp-page="/Index">Voltar</a>
+
+</form>
