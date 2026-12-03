@@ -1,0 +1,20 @@
+﻿@page
+@model CityDetailsModel
+
+<h1>@Model.City!.Name</h1>
+
+<p>País: @Model.City.Country.CountryName</p>
+
+<h2>Propriedades turísticas</h2>
+
+<ul>
+    @foreach (var property in Model.City.Properties)
+    {
+        <li>
+            @property.Name -
+            Diária: @property.PricePerNight.ToString("F2")
+        </li>
+    }
+</ul>
+
+<a asp-page="/Index">Voltar</a>
