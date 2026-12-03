@@ -1,0 +1,87 @@
+﻿@page
+@model FilterPropertiesModel
+
+<h1>Consultar propriedades</h1>
+
+<form method="get">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Preço mínimo</label>
+        <input asp-for="MinPrice" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Preço máximo</label>
+        <input asp-for="MaxPrice" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cidade</label>
+        <input asp-for="CityName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Nome da propriedade</label>
+        <input asp-for="PropertyName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Pesquisar
+    </button>
+
+    <a asp-page="/FilterProperties" class="btn btn-secondary">
+        Limpar filtros
+    </a>
+
+    <a asp-page="/Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>
+
+<hr />
+
+<h3>Filtros aplicados</h3>
+
+<p>Preço mínimo: @(Model.MinPrice?.ToString("F2") ?? "Não informado")</p>
+
+<p>Preço máximo: @(Model.MaxPrice?.ToString("F2") ?? "Não informado")</p>
+
+<p>Cidade: @(string.IsNullOrWhiteSpace(Model.CityName) ? "Todas" : Model.CityName)</p>
+
+<p>Propriedade: @(string.IsNullOrWhiteSpace(Model.PropertyName) ? "Todas" : Model.PropertyName)</p>
+
+<hr />
+
+<h3>Resultados (@Model.Properties.Count)</h3>
+
+@if (Model.Properties.Count == 0)
+{
+    <p>Nenhuma propriedade encontrada.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Propriedade</th>
+                <th>Cidade</th>
+                <th>Valor da diária</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var property in Model.Properties)
+            {
+                <tr>
+                    <td>@property.Name</td>
+                    <td>@property.City?.Name</td>
+                    <td>R$ @property.PricePerNight.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
